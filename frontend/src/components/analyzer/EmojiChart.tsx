@@ -14,7 +14,10 @@ const EmojiChart: React.FC<EmojiChartProps> = ({ data }) => {
 
     return (
         <Card className="h-[420px] flex flex-col">
-            <h3 className="text-lg font-bold text-slate-800 mb-6">Top 5 Emojis</h3>
+            <h3 className="text-lg font-bold text-slate-800 mb-6 flex items-center gap-2">
+                Top 5 Emojis
+                <span className="text-xs font-medium text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full uppercase tracking-tighter">Usage</span>
+            </h3>
             <div className="flex-1 w-full min-h-0">
                 <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
@@ -41,7 +44,11 @@ const EmojiChart: React.FC<EmojiChartProps> = ({ data }) => {
                             verticalAlign="bottom" 
                             align="center"
                             iconType="circle"
-                            formatter={(value) => <span style={{ color: '#475569', fontSize: '14px', marginLeft: '5px', fontWeight: 500 }}>{value}</span>}
+                            formatter={(value, entry: any) => (
+                                <span style={{ color: '#475569', fontSize: '16px', marginLeft: '5px' }}>
+                                    {entry.payload.emoji}
+                                </span>
+                            )}
                         />
                     </PieChart>
                 </ResponsiveContainer>

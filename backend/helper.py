@@ -22,9 +22,17 @@ def fetch_stats(selected_user, df):
     return num_messages, len(words), num_media_messages, len(links)
 
 def most_busy_users(df):
-    x = df['user'].value_counts().head()
-    df_percent = round((df['user'].value_counts() / df.shape[0]) * 100, 2).reset_index().rename(columns={'count': 'percent', 'user': 'name'})
-    return x, df_percent
+    counts = df['user'].value_counts().head(10)
+    df_percent = (df['user'].value_counts() / df.shape[0] * 100).round(2)
+    
+    # Create a combined DataFrame
+    busy_df = pd.DataFrame({
+        'name': counts.index,
+        'count': counts.values,
+        'percent': df_percent.loc[counts.index].values
+    }).reset_index(drop=True)
+    
+    return counts, busy_df
 
 def create_wordcloud(selected_user, df):
     if selected_user != 'Overall':
@@ -64,7 +72,7 @@ def most_common_words(selected_user, df):
             if word not in stop_words:
                 words.append(word)
 
-    most_common_df = pd.DataFrame(Counter(words).most_common(20))
+    most_common_df = pd.DataFrame(Counter(words).most_common(20), columns=['word', 'count'])
     return most_common_df
 
 def emoji_helper(selected_user, df):
@@ -75,7 +83,7 @@ def emoji_helper(selected_user, df):
     for message in df['message']:
         emojis.extend([c for c in message if c in emoji.EMOJI_DATA])
 
-    emoji_df = pd.DataFrame(Counter(emojis).most_common(len(Counter(emojis))))
+    emoji_df = pd.DataFrame(Counter(emojis).most_common(), columns=['emoji', 'count'])
     return emoji_df
 
 def monthly_timeline(selected_user, df):
@@ -168,7 +176,7 @@ def user_detailed_stats(df):
             'Media': num_media
         })
         
-    return pd.DataFrame(user_data).sort_values(by='Messages', ascending=False)
+    return pd.DataFrame(user_data).sort_values(by='Messages', ascending=False).head(10)
 
 def extra_stats(selected_user, df):
     if selected_user != 'Overall':

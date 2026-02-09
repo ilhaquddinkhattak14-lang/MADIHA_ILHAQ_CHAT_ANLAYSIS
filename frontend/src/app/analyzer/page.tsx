@@ -8,6 +8,7 @@ import Button from '@/components/ui/Button';
 import FileUpload from '@/components/analyzer/FileUpload';
 import StatsCards from '@/components/analyzer/StatsCards';
 import BusiestUsersChart from '@/components/analyzer/BusiestUsersChart';
+import BusiestUsersTable from '@/components/analyzer/BusiestUsersTable';
 import TimelineChart from '@/components/analyzer/TimelineChart';
 import ActivityMapCharts from '@/components/analyzer/ActivityMapCharts';
 import EmojiChart from '@/components/analyzer/EmojiChart';
@@ -16,6 +17,7 @@ import DailyTimeline from '@/components/analyzer/DailyTimeline';
 import ActivityHeatmap from '@/components/analyzer/ActivityHeatmap';
 import SentimentChart from '@/components/analyzer/SentimentChart';
 import UserDetailedStatsTable from '@/components/analyzer/UserDetailedStatsTable';
+import MostCommonWordsChart from '@/components/analyzer/MostCommonWordsChart';
 import ExtraStats from '@/components/analyzer/ExtraStats';
 import { LogOut, Filter, MessageSquareText } from 'lucide-react';
 
@@ -143,14 +145,25 @@ export default function AnalyzerPage() {
 
                         {/* Components Grid */}
                         <StatsCards stats={results.stats} />
+                    <ExtraStats stats={results.extra_stats} />
+                        
+                        {/* Detailed Table Moved to Top */}
+                        {selectedUser === 'Overall' && (
+                            <UserDetailedStatsTable data={results.user_detailed_stats} />
+                        )}
                         
                         <div className="grid grid-cols-1 gap-6 animate-in slide-in-from-bottom-4 duration-700">
-                    <ExtraStats stats={results.extra_stats} />
                     
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                         <BusiestUsersChart 
                             data={results.busiest_users.percentages}
                         />
+                        <BusiestUsersTable
+                            data={results.busiest_users.percentages}
+                        />
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-6">
                         <EmojiChart data={results.emojis} />
                     </div>
 
@@ -165,10 +178,10 @@ export default function AnalyzerPage() {
 
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                         <WordCloudDisplay imageSrc={results.wordcloud} />
-                        {/* You could put another chart here or leave WordCloud full width if preferred */}
+                        <MostCommonWordsChart data={results.most_common_words} />
                     </div>
                     
-                    <UserDetailedStatsTable data={results.user_detailed_stats} />
+                    {/* Table was here, moved to top */}
                 </div>
                     </div>
                 )}

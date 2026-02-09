@@ -155,6 +155,10 @@ async def analyze_chat(
 
     # 11. Extra Stats (New)
     deleted_count, empty_messages, avg_msg_len, max_msg_len, avg_word_count, max_word_count = helper.extra_stats(selected_user, df)
+
+    # 12. Most Common Words (New)
+    most_common_df = helper.most_common_words(selected_user, df)
+    most_common_words = most_common_df.to_dict(orient="records")
     
     import numpy as np
 
@@ -205,7 +209,8 @@ async def analyze_chat(
             "max_msg_length": max_msg_len,
             "avg_word_count": avg_word_count,
             "max_word_count": max_word_count
-        }
+        },
+        "most_common_words": most_common_words
     }
     
     return convert_numpy(response_data)

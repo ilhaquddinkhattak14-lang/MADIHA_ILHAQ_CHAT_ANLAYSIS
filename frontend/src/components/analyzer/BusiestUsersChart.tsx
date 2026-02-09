@@ -12,8 +12,11 @@ const CustomTooltip = ({ active, payload, label }: any) => {
         return (
             <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-xl">
                 <p className="font-bold text-slate-800 mb-1">{label}</p>
-                <p className="text-indigo-600 font-medium">
-                    {payload[0].value.toFixed(2)}% of messages
+                <p className="text-indigo-600 font-bold text-lg leading-none mb-1">
+                    {payload[0].value.toLocaleString()} messages
+                </p>
+                <p className="text-slate-500 text-xs font-medium uppercase tracking-wider">
+                    {payload[0].payload.percent}% of total chat
                 </p>
             </div>
         );
@@ -28,7 +31,7 @@ const BusiestUsersChart: React.FC<BusiestUsersChartProps> = ({ data }) => {
     return (
         <Card className="h-[400px] flex flex-col">
             <h3 className="text-lg font-bold text-slate-800 mb-6 flex items-center gap-2">
-                Most Active Users
+                Messages shared by top users
             </h3>
             <div className="flex-1 w-full min-h-0">
                 <ResponsiveContainer width="100%" height="100%">
@@ -44,7 +47,7 @@ const BusiestUsersChart: React.FC<BusiestUsersChartProps> = ({ data }) => {
                             axisLine={false}
                         />
                         <Tooltip content={<CustomTooltip />} cursor={{ fill: '#f1f5f9' }} />
-                        <Bar dataKey="percent" radius={[0, 6, 6, 0]} barSize={24}>
+                        <Bar dataKey="count" radius={[0, 6, 6, 0]} barSize={24}>
                             {sortedData.map((entry, index) => (
                                 <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
                             ))}

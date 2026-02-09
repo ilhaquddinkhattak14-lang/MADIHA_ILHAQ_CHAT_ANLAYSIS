@@ -24,7 +24,7 @@ export interface ChatStats {
 export interface UserPercentage {
     name: string;
     percent: number;
-    count?: number;
+    count: number;
 }
 
 export interface TimelineData {
@@ -44,6 +44,11 @@ export interface MonthlyActivity {
 
 export interface EmojiData {
     emoji: string;
+    count: number;
+}
+
+export interface CommonWordData {
+    word: string;
     count: number;
 }
 
@@ -96,4 +101,5 @@ export interface AnalysisResults {
     sentiment: SentimentData;
     user_detailed_stats: UserDetailedStat[];
     extra_stats: ExtraStats;
+    most_common_words: CommonWordData[];
 }
